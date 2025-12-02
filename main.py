@@ -28,4 +28,19 @@ def open_wiki_search(browser, query: str):
     search_box.send_keys(Keys.RETURN)
     time.sleep(2)
 
+def read_paragraphs(browser):
+    """Постепенно выводит параграфы текущей статьи."""
+    paragraphs = browser.find_elements(By.TAG_NAME, "p")
+    if not paragraphs:
+        print("На странице не найдено параграфов.")
+        return
 
+    for paragraph in paragraphs:
+        text = paragraph.text.strip()
+        if not text:
+            continue
+        print("-" * 80)
+        print(text)
+        cmd = input('\nEnter — следующий абзац, "q" — вернуться в меню: ').strip().lower()
+        if cmd == "q":
+            break
