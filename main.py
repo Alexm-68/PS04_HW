@@ -6,13 +6,26 @@ from selenium.webdriver.common.by import By
 import time
 import random
 
-# Шаг 1. Получение запроса пользователя
-# Запрос у пользователя строки поиска:
-query = input("Введите запрос для Википедии:")
-# Создание объекта браузера и переход на главную страницу сайта
-browser = webdriver.Chrome()
-browser.get("https://ru.wikipedia.org/wiki/Заглавная_страница")
+WIKI_BASE_URL = "https://ru.wikipedia.org"
 
-# Шаг 2. Переход по первоначальному запросу
-# Поиск поля поиска
-browser.find_element(By.ID, "searchInput")
+
+def open_browser():
+    # выбирает нужный драйвер
+    browser = webdriver.Chrome()
+    browser.maximize_window()
+    return browser
+
+
+def open_wiki_search(browser, query: str):
+    """Открывает главную страницу и переходит по запросу пользователя."""
+    browser.get(f"{WIKI_BASE_URL}/wiki/Заглавная_страница")
+    assert "Википедия" in browser.title
+    time.sleep(2)
+
+    search_box = browser.find_element(By.ID, "searchInput")
+    search_box.clear()
+    search_box.send_keys(query)
+    search_box.send_keys(Keys.RETURN)
+    time.sleep(2)
+
+
