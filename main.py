@@ -110,3 +110,39 @@ def choose_and_follow_link(browser):
         browser.get(href)
         time.sleep(2)
         return
+
+def main():
+    browser = open_browser()
+    try:
+        query = input("Введите запрос для поиска в Википедии: ").strip()
+        if not query:
+            print("Пустой запрос. Завершение.")
+            return
+
+        open_wiki_search(browser, query)
+
+        while True:
+            print("\nТекущая страница:", browser.title)
+            print("Выберите действие:")
+            print("1 — листать параграфы текущей статьи")
+            print("2 — перейти на одну из внутренних статей")
+            print("3 — выйти из программы")
+
+            choice = input("Ваш выбор: ").strip()
+
+            if choice == "1":
+                read_paragraphs(browser)
+            elif choice == "2":
+                choose_and_follow_link(browser)
+            elif choice == "3":
+                print("Выход из программы.")
+                break
+            else:
+                print("Некорректный выбор. Повторите ввод.")
+
+    finally:
+        browser.quit()
+
+
+if __name__ == "__main__":
+    main()
